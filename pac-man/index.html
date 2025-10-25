@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAC-MAN CLASSICO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de loading com Pac-Man comendo pellets -->
+    <div id="loading-screen" style="position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:10000; font-family:'Press Start 2P', monospace;">
+        <h2 style="color:#ffff00; margin-bottom:40px; font-size:24px;">PREPARANDO...</h2>
+        <canvas id="loadingCanvas" width="600" height="100"></canvas>
+        <p id="loading-text" style="color:#fff; margin-top:30px; font-size:14px;">Carregando jogo...</p>
+    </div>
+
+    <div class="game-container">
+        <h1>PAC-MAN</h1>
+        <div class="game-area">
+            <canvas id="gameCanvas" width="2000" height="2100"></canvas>
+        </div>
+        <div id="level-complete">
+            <div class="panel">
+                <h2 class="blink" style="margin:0 0 12px 0; color:#00ff7f;">PARABÉNS!</h2>
+                <p id="level-complete-text" class="blink" style="margin:0 0 20px 0; color:#ffff00;">NÍVEL CONCLUÍDO</p>
+                <button id="btn-next-level">PRÓXIMO NÍVEL</button>
+                <div class="progress-wrap">
+                    <div class="progress-bar">
+                        <div class="progress-track" id="progress-track"></div>
+                        <div class="progress-pacman" id="progress-pacman"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="game-status-bar">
+            <span id="vidas">VIDAS: 3</span> |
+            <span id="nivel">NIVEL: 1</span> |
+            <span id="fruta">FRUTA: 🍒</span> |
+            <span id="frutasComidas">FRUTAS: 0</span> |
+            <span id="pts">PTS: 0</span>
+        </div>
+        <div class="score">
+            <p id="game-instructions" style="display:none;">
+                CONTROLES: 
+                <span id="p1-controls">P1: SETAS OU WASD</span>
+                <span id="p2-controls" style="display:none;"> | P2: IJKL OU NUMPAD</span>
+                | ESPACO: PAUSA | R: REINICIAR
+            </p>
+            <p>PONTUACAO: <span id="score">0</span></p>
+        </div>
+    </div>
+    <script>
+        // Animação de loading: Pac-Man comendo pellets
+        (function(){
+            const loadScreen = document.getElementById('loading-screen');
+            const loadCanvas = document.getElementById('loadingCanvas');
+            const loadText = document.getElementById('loading-text');
+            const ctx = loadCanvas.getContext('2d');
+            const totalPellets = 20;
+            let pelletsEaten = 0;
+            let pacX = 50;
+            let mouthOpen = 0;
+            let mouthDir = 1;
+            const pelletSpacing = (loadCanvas.width - 100) / (totalPellets - 1);
+            const pellets = [];
+            for (let i=0; i<totalPellets; i++){
+                pellets.push({ x: 50 + i * pelletSpacing, eaten: false });
+            }
+            function drawLoading(){
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, loadCanvas.width, loadCanvas.height);
+                // Desenhar pellets
+                pellets.forEach(p=>{
+                    if (!p.eaten){
+                        ctx.fillStyle = '#ffb8ae';
+                        ctx.beginPath();
+                        ctx.arc(p.x, 50, 5, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+                });
+                // Desenhar Pac-Man
+                ctx.fillStyle = '#ffff00';
+                ctx.beginPath();
+                const angle = mouthOpen * 0.4;
+                ctx.arc(pacX, 50, 20, angle, Math.PI*2 - angle);
+                ctx.lineTo(pacX, 50);
+                ctx.closePath();
+                ctx.fill();
+                // Animar boca
+                mouthOpen += mouthDir * 0.08;
+                if (mouthOpen > 1) { mouthOpen = 1; mouthDir = -1; }
+                if (mouthOpen < 0) { mouthOpen = 0; mouthDir = 1; }
+                // Mover Pac-Man
+                pacX += 2;
+                // Verificar comida
+                pellets.forEach(p=>{
+                    if (!p.eaten && Math.abs(pacX - p.x) < 15){
+                        p.eaten = true;
+                        pelletsEaten++;
+                        loadText.textContent = `Carregando jogo... ${Math.round((pelletsEaten/totalPellets)*100)}%`;
+                    }
+                });
+                if (pelletsEaten >= totalPellets){
+                    // Terminou!
+                    setTimeout(()=>{
+                        loadScreen.style.display = 'none';
+                        // Iniciar o jogo
+                        if (window.startGame) window.startGame();
+                    }, 300);
+                } else {
+                    requestAnimationFrame(drawLoading);
+                }
+            }
+            drawLoading();
+        })();
+    </script>
+    <script src="game-complete.js"></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pac‑Man — Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0 !important; padding: 0 !important; overflow-x: hidden; }
+    .home-root {
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+      min-height: 100vh;
+      padding: 24px;
+      position: relative !important;
+      gap: 32px;
+      flex-wrap: nowrap;
+    }
+    .home-sidebar {
+      width: 320px;
+      background:#111;
+      border:2px solid #ffd700;
+      border-radius:10px;
+      padding:16px;
+      color:#ffff00;
+      z-index: 2;
+      position: sticky;
+      top: 24px;
+      left: 24px;
+    }
+    .home-sidebar-right {
+      width: 320px;
+      background:#111;
+      border:2px solid #ff69b4;
+      border-radius:10px;
+      padding:16px;
+      color:#ff69b4;
+      z-index: 2;
+      display: none;
+      position: sticky;
+      top: 24px;
+      margin-left: auto;
+    }
+    .home-main {
+      flex: 1 1 600px;
+      max-width: 860px;
+      display:flex !important;
+      flex-direction:column !important;
+      align-items:center !important;
+      justify-content:flex-start !important;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .home-group { margin-bottom: 18px; }
+    .home-label { display:block; margin-bottom:8px; font-size:12px; letter-spacing:0.04em; }
+    .home-select, .home-check { font-family:'Press Start 2P', monospace; }
+    .home-select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.12);
+      background: #1a1a1a;
+      color: inherit;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .home-sidebar .home-select { color: #ffffcc; }
+    .home-sidebar-right .home-select { color: #ffd6f2; }
+    .home-select:disabled { opacity:0.45; cursor:not-allowed; filter:saturate(0.4); }
+    .accessory-select { margin:6px 0 10px; }
+    .home-btn { width:100%; padding:12px 14px; margin-top:10px; border:none; border-radius:8px; cursor:pointer; font-family:'Press Start 2P', monospace; font-size:12px; letter-spacing:0.05em; }
+    .btn-cpu { background:#2e6aff; color:#fff; }
+    .btn-online { background:#00b35c; color:#000; }
+  .preview-wrap { background:#000; border: 3px solid #444; border-radius:12px; padding:18px; }
+  .preview-header { text-align:center; margin-bottom: 12px; }
+  .title-pacman { font-family:'Press Start 2P', monospace; color:#ffff00; font-size: 44px; line-height:1.05; margin: 0; letter-spacing: 0.08em; }
+  .title-contra { font-family:'Press Start 2P', monospace; font-size: 32px; line-height:1.05; margin: 6px 0 0; background: linear-gradient(90deg, #2196f3, #ff69b4); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 0.06em; }
+  .preview-container { display: flex; gap: 28px; justify-content: center; align-items: center; }
+    .player-preview { text-align: center; }
+    .player-label { font-family: 'Press Start 2P', monospace; font-size: 12px; margin-bottom: 8px; }
+    .p1-label { color: #ffff00; }
+    .p2-label { color: #ff69b4; }
+    /* Modal de opções de gravação */
+    .start-menu { position: fixed; inset:0; background: rgba(0,0,0,0.85); display:none; align-items:center; justify-content:center; z-index: 1000; }
+    .start-menu .box { background:#111; border:2px solid #ffd700; border-radius:12px; padding:16px; color:#ffff00; min-width: 320px; text-align:center; }
+    .start-menu .box h3 { margin: 0 0 12px 0; }
+    .start-menu .opt-btn { display:block; width:100%; padding:10px 12px; margin:8px 0; border:none; border-radius:6px; cursor:pointer; font-family:'Press Start 2P', monospace; }
+  .start-menu .opt-screen { background:#2e6aff; color:#fff; }
+  .start-menu .opt-screencam { background:#ff1493; color:#000; }
+  .start-menu .opt-none { background:#333; color:#fff; }
+  .start-menu .opt-live { background:#e53935; color:#fff; }
+  /* Lives na Home */
+  .live-section { margin-top: 12px; background:#0a0a0a; border:2px solid #444; border-radius:10px; padding:10px; color:#ddd; }
+  .live-section h3 { margin: 0 0 8px 0; color:#ffff00; font-size: 14px; }
+  .live-list { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
+  .live-card { background:#111; border:1px solid #333; border-radius:8px; padding:8px; cursor:pointer; }
+  .live-card:hover { border-color:#666; }
+  .live-title { font-size:12px; color:#fff; margin-bottom:4px; }
+  .live-meta { font-size:10px; color:#bbb; }
+  .live-badge { color:#fff; background:#e53935; padding:2px 6px; border-radius:6px; font-size:10px; margin-left:6px; }
+  @media (max-width: 1280px) {
+    .home-root {
+      flex-direction: column;
+      align-items: center !important;
+      padding: 16px;
+      gap: 16px;
+    }
+    .home-sidebar,
+    .home-sidebar-right {
+      position: relative;
+      top: auto;
+      left: auto;
+      margin-left: 0;
+      width: 100%;
+      max-width: 360px;
+    }
+    .home-main {
+      margin: 0;
+      width: 100%;
+      max-width: 820px;
+    }
+  }
+  </style>
+  <script defer src="home.js"></script>
+  <script>
+    // Evitar arranque de áudio automático no Home
+    window.addEventListener('load', ()=>{ const el=document.getElementById('gameCanvas'); if(el) el.remove(); });
+  </script>
+</head>
+<body>
+  <div class="home-root">
+    <aside class="home-sidebar">
+      <h3 style="margin-bottom:12px; text-align:center;">Jogador 1</h3>
+
+      <div class="home-group">
+        <span class="home-label">Gênero</span>
+        <label class="home-check" style="display:block; margin-bottom:6px;">
+          <input type="radio" name="gender-p1" value="ms" /> Feminino
+        </label>
+        <label class="home-check" style="display:block;">
+          <input type="radio" name="gender-p1" value="mr" checked /> Masculino
+        </label>
+      </div>
+
+      <div class="home-group">
+        <span class="home-label">Cor</span>
+        <select id="color-select-p1" class="home-select" style="width:100%; padding:6px;">
+          <option value="mr-yellow" selected>Masculino Amarelo</option>
+          <option value="mr-blue">Masculino Azul</option>
+          <option value="ms-yellow">Feminino Amarelo</option>
+          <option value="ms-pink">Feminino Rosa</option>
+        </select>
+      </div>
+
+      <div class="home-group">
+        <span class="home-label">Acessórios</span>
+        <label class="home-check" style="display:block; margin-bottom:6px;">
+          <input type="checkbox" id="tie-p1" /> Gravata borboleta
+        </label>
+        <select id="tie-color-p1" class="home-select accessory-select">
+          <option value="#ff4d4d">Vermelha</option>
+          <option value="#ffb347">Laranja</option>
+          <option value="#4dd2ff">Azul</option>
+          <option value="#7c4dff">Roxa</option>
+          <option value="#00d47a">Verde</option>
+        </select>
+        <label class="home-check" style="display:block; margin-bottom:6px;">
+          <input type="checkbox" id="hat-p1" /> Chapéu
+        </label>
+        <select id="hat-color-p1" class="home-select accessory-select">
+          <option value="#3333ff">Azul</option>
+          <option value="#ff5252">Vermelho</option>
+          <option value="#8e44ad">Roxo</option>
+          <option value="#2ecc71">Verde</option>
+          <option value="#ffb142">Dourado</option>
+        </select>
+        <label class="home-check" style="display:block; margin-bottom:6px;">
+          <input type="checkbox" id="bow-p1" checked /> Laço na cabeça
+        </label>
+        <select id="bow-color-p1" class="home-select accessory-select">
+          <option value="#ff69b4">Rosa</option>
+          <option value="#ffd93d">Amarelo</option>
+          <option value="#6c5ce7">Lilás</option>
+          <option value="#00d8d6">Turquesa</option>
+          <option value="#ff7675">Coral</option>
+        </select>
+      </div>
+
+      <div class="home-group">
+        <button id="play-cpu" class="home-btn btn-cpu">1 Jogador (vs CPU)</button>
+        <button id="play-local" class="home-btn" style="background:#ff6b35; color:#fff;">2 Jogadores (Local)</button>
+        <button id="play-online" class="home-btn btn-online">Jogar online</button>
+        <button id="view-lives" class="home-btn" style="background:#222; color:#00bfff;">Ver Lives</button>
+      </div>
+    </aside>
+
+    <aside class="home-sidebar-right" id="p2-sidebar">
+      <h3 style="margin-bottom:12px; text-align:center;">Jogador 2</h3>
+
+      <div class="home-group">
+        <span class="home-label">Gênero</span>
+        <label class="home-check" style="display:block; margin-bottom:6px;">
+          <input type="radio" name="gender-p2" value="ms" checked /> Feminino
+        </label>
+        <label class="home-check" style="display:block;">
+          <input type="radio" name="gender-p2" value="mr" /> Masculino
+        </label>
+      </div>
+
+      <div class="home-group">
+        <span class="home-label">Cor</span>
+        <select id="color-select-p2" class="home-select" style="width:100%; padding:6px;">
+          <option value="ms-pink" selected>Feminino Rosa</option>
+          <option value="ms-yellow">Feminino Amarelo</option>
+          <option value="mr-yellow">Masculino Amarelo</option>
+          <option value="mr-blue">Masculino Azul</option>
+        </select>
+      </div>
+
+      <div class="home-group">
+        <span class="home-label">Acessórios</span>
+        <label class="home-check" style="display:block; margin-bottom:6px;">
+          <input type="checkbox" id="tie-p2" /> Gravata borboleta
+        </label>
+        <select id="tie-color-p2" class="home-select accessory-select">
+          <option value="#ff4d4d">Vermelha</option>
+          <option value="#ffb347">Laranja</option>
+          <option value="#4dd2ff">Azul</option>
+          <option value="#7c4dff">Roxa</option>
+          <option value="#00d47a">Verde</option>
+        </select>
+        <label class="home-check" style="display:block; margin-bottom:6px;">
+          <input type="checkbox" id="hat-p2" /> Chapéu
+        </label>
+        <select id="hat-color-p2" class="home-select accessory-select">
+          <option value="#3333ff">Azul</option>
+          <option value="#ff5252">Vermelho</option>
+          <option value="#8e44ad">Roxo</option>
+          <option value="#2ecc71">Verde</option>
+          <option value="#ffb142">Dourado</option>
+        </select>
+        <label class="home-check" style="display:block; margin-bottom:6px;">
+          <input type="checkbox" id="bow-p2" checked /> Laço na cabeça
+        </label>
+        <select id="bow-color-p2" class="home-select accessory-select">
+          <option value="#ff69b4">Rosa</option>
+          <option value="#ffd93d">Amarelo</option>
+          <option value="#6c5ce7">Lilás</option>
+          <option value="#00d8d6">Turquesa</option>
+          <option value="#ff7675">Coral</option>
+        </select>
+      </div>
+
+      <div class="home-group">
+        <p style="font-size:10px; color:#888; margin:10px 0;">Controles: I J K L<br/>ou Teclado Numérico</p>
+      </div>
+    </aside>
+
+    <main class="home-main">
+      <div class="preview-header" style="text-align:center; margin: 0 0 8px;">
+        <h1 style="margin:0;">
+          <span class="title-pacman">PAC‑MAN</span>
+        </h1>
+        <div class="title-contra">Contra</div>
+      </div>
+      <div class="preview-container">
+        <div class="player-preview">
+          <div class="player-label p1-label">JOGADOR 1</div>
+          <div class="preview-wrap">
+            <canvas id="preview-p1" width="320" height="320"></canvas>
+          </div>
+        </div>
+        <div class="player-preview" id="p2-preview-container" style="display:none;">
+          <div class="player-label p2-label">JOGADOR 2</div>
+          <div class="preview-wrap" style="border-color:#ff69b4;">
+            <canvas id="preview-p2" width="320" height="320"></canvas>
+          </div>
+        </div>
+      </div>
+      <section class="live-section" style="width: 100%; max-width: 504px;"
+        <h3>Ao vivo agora</h3>
+        <div id="homeLiveList" class="live-list"></div>
+        <div id="homeLiveEmpty" style="color:#888; font-size:12px;">Nenhuma live no momento.</div>
+        <div style="margin-top:8px;"><a href="live.html" style="color:#00bfff; text-decoration:none;">Ver todas as lives »</a></div>
+      </section>
+    </main>
+    <!-- Modal de início -->
+    <div id="start-menu-home" class="start-menu">
+      <div class="box">
+        <h3 id="menu-title">Como deseja jogar?</h3>
+        <button id="opt-start" class="opt-btn" style="background:#00b35c; color:#000;">Começar!</button>
+        <button id="opt-cancel" class="opt-btn" style="background:#444; color:#fff;">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Botão para abrir a página de lives
+    document.getElementById('view-lives')?.addEventListener('click', ()=>{ window.location.href = 'live.html'; });
+
+    // Listagem de lives na Home via BroadcastChannel com fallback localStorage
+    (function(){
+      const list = document.getElementById('homeLiveList');
+      const empty = document.getElementById('homeLiveEmpty');
+      if (!list || !empty) return;
+      const sessions = new Map(); // id -> {id,title,player,time}
+      let registry = null;
+      if ('BroadcastChannel' in window) {
+        try { registry = new BroadcastChannel('paclive-registry'); } catch(_) { registry = null; }
+      }
+      function render(){
+        list.innerHTML = '';
+        const items = Array.from(sessions.values()).sort((a,b)=> b.time - a.time);
+        if (!items.length) { empty.style.display='block'; return; }
+        empty.style.display='none';
+        items.forEach(s=>{
+          const card = document.createElement('div'); card.className='live-card';
+          const title = document.createElement('div'); title.className='live-title'; title.textContent = s.title || 'Live';
+          const meta = document.createElement('div'); meta.className='live-meta'; meta.innerHTML = `Jogador: ${s.player || 'Jogador'} <span class="live-badge">AO VIVO</span>`;
+          card.appendChild(title); card.appendChild(meta);
+          card.addEventListener('click', ()=>{ window.location.href = `live.html?id=${encodeURIComponent(s.id)}`; });
+          list.appendChild(card);
+        });
+      }
+      if (registry) {
+        registry.onmessage = (ev)=>{
+          const msg = ev.data;
+          if (!msg || !msg.type) return;
+          if (msg.type === 'announce') { sessions.set(msg.id, { id: msg.id, title: msg.title, player: msg.player, time: msg.time }); render(); }
+          if (msg.type === 'end') { sessions.delete(msg.id); render(); }
+        };
+      }
+
+      // Fallback por varredura de localStorage (útil em file://)
+      function scanLocalStorage(){
+        try {
+          const now = Date.now();
+          // Remover expirados
+          for (const [id, s] of Array.from(sessions.entries())){
+            const raw = localStorage.getItem(`paclive-session-${id}`);
+            if (!raw) { sessions.delete(id); continue; }
+            const data = JSON.parse(raw);
+            if (!data || data.expires < now) { sessions.delete(id); localStorage.removeItem(`paclive-session-${id}`); }
+          }
+          // Adicionar anúncios recém-escritos
+          for (let i=0; i<localStorage.length; i++){
+            const key = localStorage.key(i);
+            if (!key || !key.startsWith('paclive-session-')) continue;
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const data = JSON.parse(raw);
+            if (data && data.id && data.expires > now) {
+              sessions.set(data.id, { id:data.id, title:data.title||'Live', player:data.player||'Jogador', time:data.time||now });
+            }
+          }
+          render();
+        } catch(_) {}
+      }
+      scanLocalStorage();
+      setInterval(scanLocalStorage, 2000);
+    })();
+  </script>
+</body>
+</html>

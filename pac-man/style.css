@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #ffff00;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.game-container {
+    text-align: center;
+    background-color: #000;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 100vw;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px #333;
+    color: #ffff00;
+}
+
+/* Sem borda no campo do jogo */
+.game-area {
+    border: none !important;
+    background-color: #000;
+    display: inline-block;
+    margin: 5px;
+    max-width: 95vw;
+    max-height: 70vh;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    background-color: #000;
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+}
+
+.score {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.score span {
+    color: #ffff00;
+    font-size: 14px;
+}
+
+/* Cores clássicas do Pac-Man */
+.wall {
+    color: #0000ff;
+}
+
+.pellet {
+    color: #ffff00;
+}
+
+.power-pellet {
+    color: #ffff00;
+}
+
+.pacman {
+    color: #ffff00;
+}
+
+.ghost-red {
+    color: #ff0000;
+}
+
+.ghost-pink {
+    color: #ffb8ff;
+}
+
+.ghost-cyan {
+    color: #00ffff;
+}
+
+.ghost-orange {
+    color: #ffb852;
+}
+
+/* Estilo da barra de status do jogo */
+.game-status-bar {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: #ffff00;
+    background: #222;
+    border-radius: 6px;
+    padding: 8px 0;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    align-items: center;
+}
+
+.game-status-bar span {
+    color: #ffff00;
+    font-size: 8px;
+}
+
+#pts {
+    font-size: 8px;
+}
+
+/* Animação de piscar para mensagens de vitória e game over */
+.blink {
+    animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Instruções do Jogo */
+#game-instructions {
+    font-weight: normal;
+}
+
+/* Overlay de nível completo */
+#level-complete {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+
+#level-complete .panel {
+    background: #111;
+    border: 2px solid #ffd700;
+    padding: 24px 28px;
+    border-radius: 10px;
+    text-align: center;
+    color: #ffd700;
+    font-family: 'Press Start 2P', monospace;
+    max-width: 90vw;
+}
+
+#level-complete h2,
+#level-complete p {
+    font-family: 'Press Start 2P', monospace;
+}
+
+#level-complete h2.blink,
+#level-complete p.blink {
+    animation: blink 1s steps(2, start) infinite;
+}
+
+#btn-next-level {
+    padding: 10px 16px;
+    background: #00b35c;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Barra de progresso com Pac-Man comendo pellets */
+.progress-wrap {
+    margin-top: 16px;
+}
+.progress-bar {
+    position: relative;
+    width: 320px;
+    max-width: 80vw;
+    height: 16px;
+    background: #222;
+    border: 2px solid #555;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+.progress-track {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    gap: 10px;
+}
+.progress-track .pellet {
+    width: 6px; height: 6px; border-radius: 50%; background: #ffff00;
+}
+.progress-pacman {
+    position: absolute;
+    top: 50%; left: 0;
+    transform: translate(-8px, -50%);
+    width: 0; height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 14px solid #ffff00;
+    filter: drop-shadow(0 0 4px #ffff00);
+}
+
+/* Media Queries para Responsividade */
+
+/* Dispositivos muito pequenos (phones, 600px e abaixo) */
+@media only screen and (max-width: 600px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    h1 {
+        margin-bottom: 10px;
+    }
+    
+    .score {
+        margin-top: 5px;
+        font-size: 14px;
+    }
+}
+
+/* Dispositivos pequenos (portrait tablets e large phones, 600px e acima) */
+@media only screen and (min-width: 600px) {
+    .game-container {
+        padding: 15px;
+    }
+}
+
+/* Dispositivos médios (landscape tablets, 768px e acima) */
+@media only screen and (min-width: 768px) {
+    .game-container {
+        padding: 20px;
+    }
+}
+
+/* Dispositivos grandes (laptops/desktops, 992px e acima) */
+@media only screen and (min-width: 992px) {
+    .game-area {
+        margin: 10px;
+    }
+}
+
+/* Dispositivos extra grandes (large laptops e desktops, 1200px e acima) */
+@media only screen and (min-width: 1200px) {
+    .game-container {
+        padding: 25px;
+    }
+}
+
+/* Orientação landscape em dispositivos móveis */
+@media only screen and (max-height: 500px) and (orientation: landscape) {
+    body {
+        padding: 5px;
+    }
+    
+    .game-container {
+        padding: 5px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+    }
+    
+    .score {
+        margin-top: 5px;
+        font-size: 0.9rem;
+    }
+}
